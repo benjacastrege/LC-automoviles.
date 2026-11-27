@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L.C. Automóviles | 0km y Usados Seleccionados en Temperley</title>
+<meta name="description" content="L.C. Automóviles, Temperley. 23 años en el rubro. 0km y usados seleccionados, financiación, tomamos tu usado y gestoría propia. Cotizá al instante por WhatsApp.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707;
+  --bg-2:#0e0e0f;
+  --card:#121214;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.16);
+  --text:#f4f4f5;
+  --muted:#9a9aa1;
+  --red:#e0141e;
+  --red-2:#ff2a35;
+  --red-glow:rgba(224,20,30,.45);
+  --wa:#25d366;
+  --gold:#fbbc04;
+  --radius:14px;
+  --head:'Barlow Condensed',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.container{width:min(1240px,100% - 40px);margin-inline:auto}
+::selection{background:var(--red);color:#fff}
+.i{width:19px;height:19px;flex:none}
+
+/* ---------- Utilities ---------- */
+.eyebrow{font-family:var(--head);font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:.85rem;color:var(--red-2);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--red)}
+.h2{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,5vw,4.2rem);line-height:.95;letter-spacing:.01em;margin:14px 0 18px}
+.h2 em{font-style:italic;color:var(--red)}
+.lead{color:var(--muted);max-width:620px;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.3s var(--ease);white-space:nowrap;position:relative;overflow:hidden}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px var(--red-glow)}
+.btn-red::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 4.5s infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.btn-red:hover{background:var(--red-2);transform:translateY(-2px);box-shadow:0 18px 40px -12px var(--red-glow)}
+.btn-ghost{border-color:var(--line-2);background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-wa{background:var(--wa);color:#04210f}
+.btn-wa:hover{filter:brightness(1.08);transform:translateY(-2px)}
+section{position:relative}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.h2.reveal{clip-path:inset(0 0 100% 0);transform:translateY(30px);transition:clip-path 1.1s var(--ease),transform 1.1s var(--ease),opacity .6s}
+.h2.reveal.in{clip-path:inset(-10% -5% -10% -5%);transform:none}
+.delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+
+/* ---------- Scroll progress (con autito) ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#7a050b,var(--red),var(--red-2));z-index:80;box-shadow:0 0 12px var(--red-glow)}
+.progress svg{position:absolute;right:-14px;top:-9px;width:26px;height:20px;color:var(--red-2);filter:drop-shadow(0 0 6px var(--red-glow))}
+
+/* ---------- Cursor ---------- */
+.cursor,.cursor-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:200;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),background .3s,border-color .3s}
+.cursor{width:38px;height:38px;border:1.5px solid rgba(255,42,53,.7)}
+.cursor-dot{width:6px;height:6px;background:var(--red-2)}
+.cursor.hover{width:64px;height:64px;background:rgba(224,20,30,.12);border-color:var(--red-2)}
+@media (hover:hover) and (pointer:fine){body.has-cursor .cursor,body.has-cursor .cursor-dot{opacity:1}}
+
+/* ---------- Header ---------- */
+.header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+.header .container{display:flex;align-items:center;justify-content:space-between;height:84px;transition:.4s}
+.header.scrolled{background:rgba(7,7,7,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header.scrolled .container{height:68px}
+.logo img{height:44px;width:auto;mix-blend-mode:screen}
+.nav{display:flex;gap:30px;font-size:.84rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.nav a{position:relative;color:#d4d4d8;transition:.25s}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--red);transition:.3s}
+.nav a:hover{color:#fff}.nav a:hover::after{width:100%}
+.header .btn{padding:11px 20px;font-size:.85rem}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:9px;right:9px;height:2px;background:#fff;transition:.3s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:26px}
+.menu-open .burger span:nth-child(1){top:20px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){top:20px;transform:rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:130px 0 80px}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:heroZoom 14s ease-out forwards;filter:saturate(1.05) contrast(1.05)}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(7,7,7,.96) 0%,rgba(7,7,7,.75) 38%,rgba(7,7,7,.15) 75%),
+  linear-gradient(0deg,var(--bg) 0%,rgba(7,7,7,0) 40%)}
+.speed{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.speed i{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);animation:speed linear infinite;opacity:.8}
+@keyframes speed{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.hero-content{max-width:800px}
+.hero h1{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:clamp(3.2rem,8.4vw,7.4rem);line-height:.88;margin:22px 0 26px;letter-spacing:-.005em}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+.rotator{display:inline-block;height:.9em;overflow:hidden;vertical-align:bottom;position:relative}
+.rotator span{display:block;color:var(--red);font-style:italic;transition:transform .7s var(--ease),opacity .7s;padding-right:.08em}
+.rotator span.out{transform:translateY(-100%);opacity:0}
+.rotator span.in-pre{transform:translateY(100%);opacity:0}
+.hero p{color:#c9c9cf;font-size:1.12rem;max-width:540px;margin-bottom:36px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-proof{display:flex;align-items:center;gap:22px;margin-top:44px;flex-wrap:wrap}
+.proof-pill{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line-2);backdrop-filter:blur(10px);font-size:.86rem;transition:.3s}
+.proof-pill:hover{border-color:var(--gold)}
+.proof-pill b{font-family:var(--head);font-size:1.3rem}
+.proof-pill .stars{font-size:.85rem}
+.proof-pill small{color:var(--muted)}
+.proof-years{display:flex;align-items:center;gap:10px;font-size:.86rem;color:#d4d4d8}
+.proof-years b{font-family:var(--head);font-size:2rem;color:var(--red-2);line-height:1}
+.scroll-ind{position:absolute;right:40px;bottom:60px;writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px}
+.scroll-ind::after{content:"";width:1px;height:70px;background:linear-gradient(var(--red),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Marquee servicios ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--red);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg) scale(1.03);margin:10px 0;position:relative;z-index:2;box-shadow:0 20px 50px -20px var(--red-glow)}
+.marquee-track{display:flex;gap:50px;width:max-content;animation:marquee 30s linear infinite}
+.marquee span{font-family:var(--head);font-weight:800;font-size:1.9rem;text-transform:uppercase;letter-spacing:.06em;color:#fff;display:flex;align-items:center;gap:50px;font-style:italic}
+.marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px #fff}
+.marquee span::after{content:"";width:12px;height:12px;background:#000;transform:rotate(45deg)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Stock ---------- */
+.stock{padding:120px 0 100px}
+.stock-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.stock-count{font-family:var(--head);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-size:.95rem;display:flex;align-items:center;gap:10px}
+.stock-count b{font-size:2.6rem;color:#fff;letter-spacing:0;line-height:1}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:38px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--bg-2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid transparent;background:none;cursor:pointer;font-size:.86rem;font-weight:500;color:var(--muted);transition:.25s;position:relative;z-index:1}
+.chip:hover{color:#fff}
+.chip.active{color:#fff}
+.chip-pill{position:absolute;top:0;left:0;height:100%;border-radius:999px;background:var(--red);transition:.45s var(--ease);z-index:0;box-shadow:0 8px 20px -8px var(--red-glow)}
+.filters .spacer{flex:1}
+.field{position:relative}
+.field input,.field select{background:#18181b;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:.86rem;outline:none;transition:.25s}
+.field input{padding-left:40px;width:220px}
+.field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.field input:focus,.field select:focus{border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;perspective:1200px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .4s,box-shadow .4s,opacity 1s ease;position:relative;transform-style:preserve-3d;--rx:0deg;--ry:0deg;--gx:50%;--gy:50%}
+.car.in{transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.car::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.12),transparent 45%);opacity:0;transition:opacity .4s}
+.car:hover{border-color:rgba(224,20,30,.5);box-shadow:0 30px 60px -30px var(--red-glow)}
+.car:hover::before{opacity:1}
+.car-img{aspect-ratio:16/10;overflow:hidden;position:relative;background:#1b1b1e}
+.car-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.car:hover .car-img img{transform:scale(1.08)}
+.car-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 45%)}
+.badge{position:absolute;top:14px;left:14px;z-index:2;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:6px;background:var(--red)}
+.badge.dark{background:rgba(0,0,0,.65);backdrop-filter:blur(6px);border:1px solid var(--line-2)}
+.fav{position:absolute;top:12px;right:12px;z-index:4;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);border:1px solid var(--line-2);display:grid;place-items:center;cursor:pointer;transition:.25s}
+.fav svg{width:17px;height:17px}
+.fav.on{background:var(--red);border-color:var(--red);animation:pop .4s var(--ease)}
+.fav.on svg{fill:#fff}
+@keyframes pop{50%{transform:scale(1.3)}}
+.car-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.car-brand{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red-2);font-weight:600}
+.car-name{font-family:var(--head);font-weight:700;font-size:1.75rem;text-transform:uppercase;line-height:1.05;margin:4px 0 16px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.spec{background:#18181b;border-radius:10px;padding:9px 10px;font-size:.78rem;color:#c8c8cd;display:flex;align-items:center;gap:7px}
+.spec svg{width:14px;height:14px;color:var(--red-2);flex:none}
+.car-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.price small{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.14em}
+.price b{font-family:var(--head);font-size:1.9rem;font-weight:700;line-height:1}
+.car .btn{padding:12px 18px;font-size:.85rem}
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted);border:1px dashed var(--line-2);border-radius:var(--radius)}
+
+/* ---------- Velocímetros ---------- */
+.gauges{padding:110px 0;background:radial-gradient(ellipse at 50% 0%,rgba(224,20,30,.14),transparent 60%),var(--bg-2);border-block:1px solid var(--line);overflow:hidden}
+.gauges-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px}
+.gauge{text-align:center;position:relative}
+.gauge svg{width:100%;max-width:240px;height:auto;overflow:visible}
+.g-track{fill:none;stroke:#222226;stroke-width:10;stroke-linecap:round}
+.g-fill{fill:none;stroke:url(#gGrad);stroke-width:10;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s var(--ease);filter:drop-shadow(0 0 8px var(--red-glow))}
+.g-tick{stroke:#3a3a40;stroke-width:2}
+.g-tick.big{stroke:#6a6a72;stroke-width:3}
+.g-needle{transform-origin:120px 120px;transform:rotate(-120deg);transition:transform 2.4s cubic-bezier(.3,1.4,.4,1)}
+.g-needle line{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.g-hub{fill:var(--red);stroke:#fff;stroke-width:3}
+.gauge-num{font-family:var(--head);font-weight:800;font-size:clamp(2.6rem,4.5vw,3.6rem);line-height:1;margin-top:-34px;position:relative;display:flex;justify-content:center;align-items:baseline}
+.gauge-num sup{color:var(--red-2);font-size:.5em;margin-left:2px}
+.gauge-label{color:var(--muted);text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;margin-top:10px}
+/* odómetro */
+.odo{display:inline-flex;overflow:hidden;height:1em;line-height:1}
+.odo .col{display:flex;flex-direction:column;transition:transform 2.2s cubic-bezier(.2,.9,.25,1)}
+.odo .col span{height:1em;display:block}
+.odo .sep{display:block}
+
+/* ---------- Reviews ---------- */
+.testi{padding:120px 0;overflow:hidden}
+.testi-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.g-score{display:flex;align-items:center;gap:16px;padding:18px 24px;border:1px solid var(--line-2);border-radius:16px;background:var(--card);transition:.3s;flex-wrap:wrap}
+.g-score:hover{border-color:var(--gold)}
+.g-score>b{font-family:var(--head);font-size:3.2rem;line-height:1}
+.g-score small{color:var(--muted);font-size:.85rem}
+.g-cta{font-size:.85rem;font-weight:600;color:#fff;padding-left:16px;border-left:1px solid var(--line-2)}
+.stars{color:var(--gold);letter-spacing:3px}
+.testi-rows{display:grid;gap:22px;margin-top:54px}
+.testi-track{display:flex;gap:22px;width:max-content;animation:marquee 60s linear infinite;align-items:stretch}
+.testi-track.rev{animation-direction:reverse;animation-duration:70s}
+.testi-rows:hover .testi-track{animation-play-state:paused}
+.t-card{width:380px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;transition:border-color .3s}
+.t-card:hover{border-color:rgba(251,188,4,.5)}
+.t-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.g-ic{width:22px;height:22px}
+.t-card p{color:#d0d0d5;font-size:.94rem;margin-bottom:20px;flex:1}
+.t-user{display:flex;align-items:center;gap:12px}
+.t-user i{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--red),#4a0508);display:grid;place-items:center;font-style:normal;font-weight:700}
+.t-user b{display:block;font-size:.92rem}
+.t-user small{color:var(--muted);font-size:.8rem}
+
+/* ---------- Finance ---------- */
+.finance{padding:130px 0}
+.finance-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center}
+.calc{background:linear-gradient(160deg,#151517,#0d0d0e);border:1px solid var(--line-2);border-radius:22px;padding:38px;position:relative;overflow:hidden}
+.calc::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-140px;background:radial-gradient(circle,var(--red-glow),transparent 70%);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.25);opacity:.6}}
+.range{margin-bottom:28px;position:relative}
+.range-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.range-top label{font-size:.82rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.range-top output{font-family:var(--head);font-size:1.6rem;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--red) var(--p,50%),#2a2a2e var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--red);box-shadow:0 0 0 6px rgba(224,20,30,.18);transition:.2s}
+input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 10px rgba(224,20,30,.22)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--red)}
+.terms{display:flex;gap:8px;margin-bottom:30px;flex-wrap:wrap}
+.terms button{flex:1;min-width:64px;padding:12px 0;border-radius:10px;border:1px solid var(--line-2);background:none;cursor:pointer;font-weight:600;transition:.25s}
+.terms button.active{background:#fff;color:#000;border-color:#fff}
+.result{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px;border-radius:16px;background:rgba(224,20,30,.08);border:1px solid rgba(224,20,30,.35);margin-bottom:22px;flex-wrap:wrap}
+.result small{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.14em}
+.result b{font-family:var(--head);font-size:2.8rem;line-height:1;display:block}
+.disclaimer{font-size:.74rem;color:#6e6e75;margin-top:14px}
+.steps{list-style:none;margin-top:36px;display:grid;gap:22px}
+.steps li{display:flex;gap:18px;align-items:flex-start}
+.steps li span{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--red);display:grid;place-items:center;font-family:var(--head);font-weight:700;color:var(--red-2)}
+.steps h4{font-size:1.02rem;margin-bottom:2px}
+.steps p{color:var(--muted);font-size:.92rem}
+
+/* ---------- Trade-in ---------- */
+.trade{padding:0 0 120px}
+.trade-card{border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:var(--red);position:relative}
+.trade-card .img{position:relative;min-height:420px}
+.trade-card .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trade-card .img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,var(--red))}
+.trade-form{padding:56px 50px;position:relative}
+.trade-form .h2{font-size:clamp(2.2rem,4vw,3.4rem);margin-top:0}
+.trade-form p{color:rgba(255,255,255,.85);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.inp{width:100%;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px 16px;outline:none;transition:.25s;font-size:.93rem}
+.inp::placeholder{color:rgba(255,255,255,.65)}
+.inp:focus{border-color:#fff;background:rgba(0,0,0,.32)}
+select.inp option{background:#111;color:#fff}
+.trade-form .btn{margin-top:10px;background:#0a0a0a;color:#fff}
+.trade-form .btn:hover{background:#000;transform:translateY(-2px)}
+
+/* ---------- Why ---------- */
+.why{padding:120px 0;background:var(--bg-2);border-block:1px solid var(--line);overflow:hidden}
+.why-big{position:absolute;right:-2vw;top:40px;font-family:var(--head);font-weight:800;font-size:clamp(10rem,26vw,24rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(224,20,30,.22);pointer-events:none;user-select:none}
+.why-big small{display:block;font-size:.18em;letter-spacing:.3em;-webkit-text-stroke:1px rgba(224,20,30,.35);text-align:right}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:56px;position:relative}
+.why-item{background:var(--bg-2);padding:40px 30px;transition:.4s;position:relative}
+.why-item::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--red);transition:.5s}
+.why-item:hover{background:#141416}.why-item:hover::before{width:100%}
+.why-item .num{font-family:var(--head);font-size:.95rem;color:var(--red-2);letter-spacing:.2em}
+.why-item svg{width:40px;height:40px;color:#fff;margin:26px 0 22px;stroke-width:1.4;transition:.5s var(--ease)}
+.why-item:hover svg{color:var(--red-2);transform:translateY(-4px) rotate(-6deg)}
+.why-item h3{font-family:var(--head);font-size:1.55rem;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.why-item p{color:var(--muted);font-size:.93rem}
+
+/* ---------- Instagram (secundario) ---------- */
+.ig{padding:90px 0 20px}
+.ig-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ig-title{display:flex;align-items:center;gap:16px}
+.ig-avatar{width:58px;height:58px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);flex:none;animation:spin 8s linear infinite}
+@keyframes spin{to{filter:hue-rotate(360deg)}}
+.ig-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);background:#000}
+.ig-title b{font-family:var(--head);font-size:1.6rem;text-transform:uppercase;display:block;line-height:1.1}
+.ig-title small{color:var(--muted);font-size:.88rem}
+.btn-ig{background:linear-gradient(90deg,#962fbf,#d62976,#fa7e1e);color:#fff;padding:12px 22px;font-size:.88rem}
+.btn-ig:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 14px 34px -12px rgba(214,41,118,.6)}
+.ig-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.ig-tile{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:10px;background:#151517;cursor:pointer;border:1px solid var(--line);padding:0}
+.ig-tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s;filter:brightness(.85)}
+.ig-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(224,20,30,.75),rgba(0,0,0,.1));opacity:0;transition:.4s}
+.ig-tile .ig-type{position:absolute;top:8px;right:8px;z-index:2;width:22px;height:22px;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.ig-tile .ig-view{position:absolute;z-index:2;left:0;right:0;bottom:14px;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(10px);transition:.4s var(--ease)}
+.ig-tile:hover img{transform:scale(1.1);filter:brightness(1)}
+.ig-tile:hover::after{opacity:1}
+.ig-tile:hover .ig-view{opacity:1;transform:none}
+
+/* Lightbox IG */
+.lb{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.35s}
+.lb.open{visibility:visible;opacity:1}
+.lb-bg{position:absolute;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px)}
+.lb-box{position:relative;width:min(440px,100%);max-height:calc(100svh - 40px);display:flex;flex-direction:column;background:#0f0f10;border:1px solid var(--line-2);border-radius:20px;overflow:hidden;transform:scale(.94);transition:.45s var(--ease)}
+.lb.open .lb-box{transform:none}
+.lb-media{position:relative;background:#000;aspect-ratio:4/5;overflow:hidden}
+.lb-media img{width:100%;height:100%;object-fit:contain}
+.lb-media iframe{position:absolute;left:0;width:100%;border:0;top:-56px;height:calc(100% + 56px + 260px)}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.lb-bar .who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem}
+.lb-bar .who img{width:30px;height:30px;border-radius:50%}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid var(--line-2);cursor:pointer;z-index:3;font-size:1.3rem;display:grid;place-items:center}
+.lb-nav:hover{background:var(--red);border-color:var(--red)}
+.lb-prev{left:-60px}.lb-next{right:-60px}
+
+/* ---------- Contact ---------- */
+.contact{padding:110px 0 100px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.c-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:.35s}
+.c-card:hover{border-color:var(--red);transform:translateY(-4px)}
+.c-card>svg{width:30px;height:30px;color:var(--red-2);margin-bottom:22px}
+.c-card h3{font-family:var(--head);text-transform:uppercase;font-size:1.4rem;margin-bottom:8px}
+.c-card p,.c-card a{color:var(--muted);font-size:.95rem}
+.c-card a:hover{color:#fff}
+.open-now{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line-2)}
+.open-now i{width:8px;height:8px;border-radius:50%;background:#777}
+.open-now.on i{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 1.6s infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+.cta-final{margin-top:90px;text-align:center;padding:80px 30px;border-radius:26px;border:1px solid var(--line-2);background:radial-gradient(ellipse at 50% 120%,rgba(224,20,30,.35),transparent 60%),var(--bg-2);position:relative;overflow:hidden}
+.cta-final .h2{font-size:clamp(2.4rem,6vw,5rem)}
+.cta-final p{color:var(--muted);margin:0 auto 34px;max-width:520px}
+.road{position:absolute;left:0;right:0;bottom:26px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 40px,transparent 40px 80px);animation:road 1s linear infinite;opacity:.5}
+@keyframes road{to{background-position:-80px 0}}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:50px 0 30px;color:var(--muted);font-size:.86rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.foot img{height:48px;mix-blend-mode:screen}
+.socials{display:flex;gap:10px}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:.25s}
+.socials a:hover{background:var(--red);border-color:var(--red);color:#fff}
+.socials svg{width:18px;height:18px}
+.copy{margin-top:34px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.78rem}
+
+/* ---------- Floating WA ---------- */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:.3s}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2.2s infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+.wa-float svg{width:32px;height:32px;color:#fff}
+.wa-float:hover{transform:scale(1.08)}
+.wa-tip{position:absolute;right:76px;background:#fff;color:#111;font-size:.82rem;font-weight:600;padding:9px 14px;border-radius:10px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:tip 6s 2s both}
+@keyframes tip{0%,100%{opacity:0;transform:translateX(10px)}10%,85%{opacity:1;transform:none}}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.35s}
+.modal.open{visibility:visible;opacity:1}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
+.modal-box{position:relative;width:min(920px,100%);max-height:calc(100svh - 40px);overflow:auto;background:#0f0f10;border:1px solid var(--line-2);border-radius:22px;display:grid;grid-template-columns:1fr 1fr;transform:translateY(30px) scale(.98);transition:.45s var(--ease)}
+.modal.open .modal-box{transform:none}
+.m-img{position:relative;min-height:100%;background:#1a1a1c}
+.m-img img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.m-img .m-info{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent)}
+.m-info .car-name{margin:4px 0 6px;font-size:2rem}
+.m-info .price b{font-size:2.2rem}
+.m-form{padding:36px 32px}
+.m-form h3{font-family:var(--head);text-transform:uppercase;font-size:1.9rem;line-height:1;margin-bottom:6px}
+.m-form > p{color:var(--muted);font-size:.9rem;margin-bottom:24px}
+.m-form label{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:16px 0 8px}
+.m-form .inp{background:#18181b;border-color:var(--line)}
+.m-form .inp::placeholder{color:#6b6b72}
+.m-form .inp:focus{border-color:var(--red);background:#1c1c1f}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pay input{display:none}
+.pay label{margin:0;text-align:center;padding:12px 6px;border:1px solid var(--line-2);border-radius:10px;cursor:pointer;font-size:.82rem;text-transform:none;letter-spacing:0;color:#d4d4d8;transition:.2s}
+.pay input:checked + label{background:var(--red);border-color:var(--red);color:#fff}
+#tradeField{display:none}
+.m-form .btn{width:100%;margin-top:24px}
+.close{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid var(--line-2);cursor:pointer;font-size:1.3rem;display:grid;place-items:center;transition:.25s}
+.close:hover{background:var(--red);border-color:var(--red)}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:#fff;color:#111;padding:13px 22px;border-radius:999px;font-weight:600;font-size:.9rem;z-index:120;transition:.4s var(--ease);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .ig-grid{grid-template-columns:repeat(7,170px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+  .ig-tile{scroll-snap-align:start}
+  .lb-prev{left:8px}.lb-next{right:8px}
+}
+@media (max-width:1024px){
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .gauges-grid{grid-template-columns:repeat(2,1fr);gap:50px 24px}
+  .finance-wrap{grid-template-columns:1fr;gap:50px}
+  .scroll-ind{display:none}
+}
+@media (max-width:900px){
+  .nav,.header .btn-red{display:none}
+  .burger{display:block}
+  .menu-open .nav{display:flex;position:fixed;inset:68px 0 auto;flex-direction:column;gap:0;background:rgba(7,7,7,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:10px 20px 20px}
+  .menu-open .nav a{padding:16px 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .menu-open .header{background:rgba(7,7,7,.97)}
+  .trade-card{grid-template-columns:1fr}
+  .trade-card .img{min-height:240px}
+  .trade-card .img::after{background:linear-gradient(0deg,var(--red),transparent 60%)}
+  .contact-grid{grid-template-columns:1fr}
+  .modal-box{grid-template-columns:1fr}
+  .m-img img{max-height:240px}
+  .filters .spacer{display:none}
+  .field,.field input,.field select{width:100%}
+  .filters{flex-direction:column;align-items:stretch}
+}
+@media (max-width:600px){
+  .container{width:calc(100% - 32px)}
+  .hero{padding-top:120px}
+  .hero-ctas .btn{flex:1}
+  .grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .trade-form{padding:36px 22px}
+  .calc{padding:26px 20px}
+  .t-card{width:300px}
+  .wa-tip{display:none}
+  .car-foot{flex-wrap:wrap}
+  .car-foot .btn{width:100%}
+  .m-form{padding:28px 20px}
+  .marquee span{font-size:1.4rem}
+  .ig-grid{grid-template-columns:repeat(7,62%)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.h2.reveal{opacity:1;transform:none;clip-path:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Íconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.4 3.6C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.7 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="reel" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="carousel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></g></symbol>
+  <symbol id="car" viewBox="0 0 64 32"><path fill="currentColor" d="M6 22c-2 0-4-1-4-3v-3c0-2 1-3 3-3.5l9-1.5 9-6c2-1.3 4-2 7-2h9c3 0 5 .8 7 2.5l6 5.5 6 1c2 .4 4 2 4 4.5V20c0 1.2-1 2-2 2h-3a6 6 0 0 0-12 0H23a6 6 0 0 0-12 0zm11-4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm30 0a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></symbol>
+</svg>
+
+<div class="progress" id="progress"><svg><use href="#car"/></svg></div>
+<div class="cursor" id="cursor"></div><div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="#inicio" class="logo" aria-label="L.C. Automóviles - Inicio"><img src="assets/logo-wide.png" alt="L.C. Automóviles"></a>
+    <nav class="nav" id="nav">
+      <a href="#stock">Stock</a>
+      <a href="#financiacion">Financiación</a>
+      <a href="#permuta">Tomamos tu usado</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#" class="btn btn-red" data-wa="general"><svg class="i"><use href="#wa"/></svg>Cotizar ahora</a>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1631377875413-b1e3e660bfa2?auto=format&fit=crop&w=2000&q=80" alt="" style="transform-origin:center;scale:-1 1;object-position:center 70%"></div>
+  <div class="speed" id="speed"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow reveal">Temperley · 0km & usados seleccionados</span>
+      <h1 class="reveal delay-1">Tu próximo<br><span class="rotator" id="rotator"><span>auto,</span></span><br><span class="outline">sin</span> vueltas.</h1>
+      <p class="reveal delay-2">Unidades revisadas, papeles al día y la mejor cotización del mercado. Elegí tu auto y recibí tu presupuesto por WhatsApp en minutos.</p>
+      <div class="hero-ctas reveal delay-3">
+        <a href="#stock" class="btn btn-red">Ver stock disponible <svg class="i"><use href="#arrow"/></svg></a>
+        <a href="#" class="btn btn-ghost" data-wa="general"><svg class="i"><use href="#wa"/></svg>Hablar con un asesor</a>
+      </div>
+      <div class="hero-proof reveal delay-3">
+        <a class="proof-pill g-reviews" href="#" target="_blank" rel="noopener">
+          <svg class="g-ic" viewBox="0 0 48 48"><use href="#gl"/></svg>
+          <b>4,9</b><span class="stars">★★★★★</span><small>137 opiniones</small>
+        </a>
+        <div class="proof-years"><b>+23</b>años en<br>el rubro</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">Scroll</div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- ================= STOCK ================= -->
+<section class="stock" id="stock">
+  <div class="container">
+    <div class="stock-head">
+      <div>
+        <span class="eyebrow reveal">Nuestro stock</span>
+        <h2 class="h2 reveal delay-1">Encontrá el <em>tuyo</em></h2>
+        <p class="lead reveal delay-2">Cada unidad pasa por una revisión completa. Tocá <b>Cotizar</b> y te respondemos por WhatsApp con precio final, financiación y valor de tu usado.</p>
+      </div>
+      <div class="stock-count reveal delay-2"><b id="stockCount">0</b>unidades<br>disponibles</div>
+    </div>
+
+    <div class="filters reveal">
+      <div class="chips" id="chips">
+        <span class="chip-pill" id="chipPill"></span>
+        <button class="chip active" data-type="Todos">Todos</button>
+        <button class="chip" data-type="Pick-up">Pick-up</button>
+        <button class="chip" data-type="SUV">SUV</button>
+        <button class="chip" data-type="Sedán">Sedán</button>
+        <button class="chip" data-type="Hatchback">Hatchback</button>
+      </div>
+      <div class="spacer"></div>
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="search" placeholder="Buscar marca o modelo…">
+      </div>
+      <div class="field">
+        <select id="sort" aria-label="Ordenar">
+          <option value="dest">Destacados</option>
+          <option value="asc">Precio: menor a mayor</option>
+          <option value="desc">Precio: mayor a menor</option>
+          <option value="year">Más nuevos</option>
+          <option value="km">Menos kilómetros</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ================= FINANCE ================= -->
+<section class="finance" id="financiacion">
+  <div class="container finance-wrap">
+    <div>
+      <span class="eyebrow reveal">Simulador de financiación</span>
+      <h2 class="h2 reveal delay-1">Calculá tu <em>cuota</em><br>en segundos</h2>
+      <p class="lead reveal delay-2">Mové los valores, elegí el plazo y mandanos la simulación por WhatsApp. Un asesor te confirma la tasa vigente y los requisitos.</p>
+      <ul class="steps">
+        <li class="reveal"><span>1</span><div><h4>Simulá</h4><p>Elegí el monto a financiar y la cantidad de cuotas.</p></div></li>
+        <li class="reveal delay-1"><span>2</span><div><h4>Enviá por WhatsApp</h4><p>Con un toque nos llega tu simulación completa.</p></div></li>
+        <li class="reveal delay-2"><span>3</span><div><h4>Retirá tu auto</h4><p>Aprobación rápida y gestoría propia.</p></div></li>
+      </ul>
+    </div>
+    <div class="calc reveal delay-1">
+      <div class="range">
+        <div class="range-top"><label for="price">Valor del auto</label><output id="o-price"></output></div>
+        <input type="range" id="price" min="5000" max="80000" step="500" value="30000">
+      </div>
+      <div class="range">
+        <div class="range-top"><label for="down">Entrega inicial</label><output id="o-down"></output></div>
+        <input type="range" id="down" min="0" max="80" step="5" value="40">
+      </div>
+      <label style="font-size:.82rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:12px">Plazo (meses)</label>
+      <div class="terms" id="terms">
+        <button data-m="12">12</button><button data-m="24">24</button><button data-m="36" class="active">36</button><button data-m="48">48</button><button data-m="60">60</button>
+      </div>
+      <div class="result">
+        <div><small>Cuota estimada</small><b id="o-fee">USD 0</b></div>
+        <div style="text-align:right"><small>A financiar</small><div id="o-fin" style="font-weight:600;font-size:1.1rem"></div></div>
+      </div>
+      <button class="btn btn-wa" id="sendCalc" style="width:100%"><svg class="i"><use href="#wa"/></svg>Enviar simulación por WhatsApp</button>
+      <p class="disclaimer">* Valores estimativos con fines ilustrativos. Tasa, cuotas y requisitos sujetos a aprobación crediticia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRADE-IN ================= -->
+<section class="trade" id="permuta">
+  <div class="container">
+    <div class="trade-card reveal">
+      <div class="img"><img src="https://images.unsplash.com/photo-1723877478417-6c7e87aa665e?auto=format&fit=crop&w=1400&q=80" alt="Tomamos tu usado"></div>
+      <form class="trade-form" id="tradeForm">
+        <span class="eyebrow" style="color:#fff">Permutas</span>
+        <h2 class="h2">Tu usado vale.<br>Cotizalo hoy.</h2>
+        <p>Contanos qué auto tenés y te pasamos una cotización real por WhatsApp. Sin compromiso.</p>
+        <div class="form-row">
+          <input class="inp" name="marca" placeholder="Marca y modelo" required>
+          <input class="inp" name="anio" placeholder="Año" inputmode="numeric" required>
+        </div>
+        <div class="form-row">
+          <input class="inp" name="km" placeholder="Kilómetros" inputmode="numeric">
+          <select class="inp" name="estado">
+            <option value="Muy bueno">Estado: Muy bueno</option>
+            <option value="Bueno">Estado: Bueno</option>
+            <option value="Regular">Estado: Regular</option>
+          </select>
+        </div>
+        <input class="inp" name="nombre" placeholder="Tu nombre" required>
+        <button class="btn" type="submit">Cotizar mi usado por WhatsApp <svg class="i"><use href="#arrow"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VELOCÍMETROS ================= -->
+<section class="gauges" id="numeros">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="gGrad" x1="0" x2="1"><stop offset="0" stop-color="#7a050b"/><stop offset=".6" stop-color="#e0141e"/><stop offset="1" stop-color="#ff4d55"/></linearGradient>
+    <symbol id="gl" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
+  </defs></svg>
+  <div class="container">
+    <div style="text-align:center">
+      <span class="eyebrow reveal" style="justify-content:center">LC en números</span>
+      <h2 class="h2 reveal delay-1">Acelerando <em>desde hace 23 años</em></h2>
+    </div>
+    <div class="gauges-grid" id="gaugesGrid"></div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="testi" id="opiniones">
+  <div class="container">
+    <div class="testi-head">
+      <div>
+        <span class="eyebrow reveal">Reseñas reales de Google</span>
+        <h2 class="h2 reveal delay-1">Lo que dicen <em>de nosotros</em></h2>
+      </div>
+      <a class="g-score reveal delay-2 g-reviews" href="#" target="_blank" rel="noopener">
+        <b>4,9</b>
+        <div><div class="stars">★★★★★</div><small>137 opiniones en Google</small></div>
+        <span class="g-cta">Ver todas →</span>
+      </a>
+    </div>
+  </div>
+  <div class="testi-rows">
+    <div class="testi-track" id="testi1"></div>
+    <div class="testi-track rev" id="testi2"></div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="why" id="nosotros">
+  <div class="why-big" aria-hidden="true">23<small>años</small></div>
+  <div class="container">
+    <span class="eyebrow reveal">Por qué elegirnos</span>
+    <h2 class="h2 reveal delay-1">Comprar un auto<br>tiene que ser <em>fácil.</em></h2>
+    <p class="lead reveal delay-2">Hace <b style="color:#fff">23 años</b> que estamos en el rubro ayudando a familias de Temperley y toda la zona sur a encontrar su auto. Experiencia, confianza y palabra.</p>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <span class="num">01</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3>Usados seleccionados</h3>
+        <p>Verificamos el estado de cada unidad que ingresa. Papeles al día y kilómetros reales.</p>
+      </div>
+      <div class="why-item reveal delay-1">
+        <span class="num">02</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+        <h3>Financiación</h3>
+        <p>Créditos y planes a medida para que el auto que querés entre en tu bolsillo.</p>
+      </div>
+      <div class="why-item reveal delay-2">
+        <span class="num">03</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <h3>Tomamos tu usado</h3>
+        <p>Cotización justa e inmediata. Usalo como parte de pago de tu próximo auto.</p>
+      </div>
+      <div class="why-item reveal delay-3">
+        <span class="num">04</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+        <h3>Gestoría propia</h3>
+        <p>Nos encargamos de transferencia, papeles y seguro. Vos solo manejás.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTAGRAM (secundario) ================= -->
+<section class="ig" id="instagram">
+  <div class="container">
+    <div class="ig-head reveal">
+      <div class="ig-title">
+        <a class="ig-avatar" href="https://www.instagram.com/lcautomoviles1/" target="_blank" rel="noopener"><img src="assets/logo.jpg" alt="L.C. Automóviles en Instagram"></a>
+        <div><b>@lcautomoviles1</b><small>Nuevos ingresos, entregas y novedades</small></div>
+      </div>
+      <a class="btn btn-ig" href="https://www.instagram.com/lcautomoviles1/" target="_blank" rel="noopener"><svg class="i"><use href="#ig"/></svg>Seguir en Instagram</a>
+    </div>
+    <div class="ig-grid reveal" id="igFeed"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contacto">
+  <div class="container">
+    <span class="eyebrow reveal">Contacto</span>
+    <h2 class="h2 reveal delay-1">Vení a <em>conocernos</em></h2>
+    <div class="contact-grid">
+      <div class="c-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <h3>Showroom</h3>
+        <p>Av. Eva Perón 3681<br>Temperley, Buenos Aires</p>
+        <p style="margin-top:14px"><a href="https://www.google.com/maps/search/?api=1&query=Av.+Eva+Per%C3%B3n+3681,+Temperley,+Buenos+Aires" target="_blank" rel="noopener" style="color:var(--red-2);font-weight:600">Cómo llegar →</a></p>
+      </div>
+      <div class="c-card reveal delay-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Horarios</h3>
+        <p>Lunes a Viernes · 9 a 19 h<br>Sábados · 9 a 13 h</p>
+        <span class="open-now" id="openNow"><i></i><span></span></span>
+      </div>
+      <div class="c-card reveal delay-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <h3>Hablemos</h3>
+        <p><a href="#" data-wa="general">WhatsApp: <span class="wa-num"></span></a><br>
+        <a href="https://www.instagram.com/lcautomoviles1/" target="_blank" rel="noopener">@lcautomoviles1</a></p>
+      </div>
+    </div>
+
+    <div class="cta-final reveal">
+      <span class="eyebrow" style="justify-content:center">¿Listo para manejar?</span>
+      <h2 class="h2">Tu cotización <em>en 5 minutos</em></h2>
+      <p>Escribinos ahora y un asesor te responde con precio final, financiación y valor de tu usado.</p>
+      <a href="#" class="btn btn-wa" data-wa="general"><svg class="i"><use href="#wa"/></svg>Escribinos por WhatsApp</a>
+      <div class="road"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <img src="assets/logo-wide.png" alt="L.C. Automóviles">
+      <nav class="nav" style="display:flex;flex-wrap:wrap;gap:24px">
+        <a href="#stock">Stock</a><a href="#financiacion">Financiación</a><a href="#permuta">Permutas</a><a href="#contacto">Contacto</a>
+      </nav>
+      <div class="socials">
+        <a href="https://www.instagram.com/lcautomoviles1/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+        <a href="#" data-wa="general" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="year"></span> L.C. Automóviles · Av. Eva Perón 3681, Temperley.</span><span>Precios sujetos a modificación sin previo aviso.</span></div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="#" class="wa-float" data-wa="general" aria-label="Escribinos por WhatsApp">
+  <span class="wa-tip">¿Te cotizamos un auto? 👋</span>
+  <svg><use href="#wa"/></svg>
+</a>
+
+<!-- Quote modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="close" data-close aria-label="Cerrar">×</button>
+    <div class="m-img">
+      <img id="m-img" src="" alt="">
+      <div class="m-info">
+        <div class="car-brand" id="m-brand"></div>
+        <div class="car-name" id="m-name"></div>
+        <div class="price"><b id="m-price"></b></div>
+      </div>
+    </div>
+    <form class="m-form" id="quoteForm">
+      <h3 id="m-title">Cotizá esta unidad</h3>
+      <p>Completá tus datos y se abre WhatsApp con tu consulta lista para enviar.</p>
+      <label for="q-name">Nombre</label>
+      <input class="inp" id="q-name" placeholder="¿Cómo te llamás?" required>
+      <label>¿Cómo te gustaría pagar?</label>
+      <div class="pay">
+        <input type="radio" name="pay" id="p1" value="Contado" checked><label for="p1">Contado</label>
+        <input type="radio" name="pay" id="p2" value="Financiado"><label for="p2">Financiado</label>
+        <input type="radio" name="pay" id="p3" value="Permuta + diferencia"><label for="p3">Permuta</label>
+      </div>
+      <div id="tradeField">
+        <label for="q-trade">Tu auto para entregar</label>
+        <input class="inp" id="q-trade" placeholder="Ej: Fiat Cronos 2020, 50.000 km">
+      </div>
+      <label for="q-msg">Consulta (opcional)</label>
+      <textarea class="inp" id="q-msg" rows="2" placeholder="¿Querés coordinar una visita o test drive?"></textarea>
+      <button class="btn btn-wa" type="submit"><svg class="i"><use href="#wa"/></svg>Enviar cotización por WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<!-- Instagram lightbox -->
+<div class="lb" id="lb" aria-hidden="true">
+  <div class="lb-bg" data-lb-close></div>
+  <div class="lb-box" role="dialog" aria-modal="true" aria-label="Publicación de Instagram">
+    <button class="close" data-lb-close aria-label="Cerrar">×</button>
+    <div class="lb-media" id="lbMedia"></div>
+    <div class="lb-bar">
+      <div class="who"><img src="assets/logo.jpg" alt="">@lcautomoviles1</div>
+      <a class="btn btn-ig" id="lbLink" href="#" target="_blank" rel="noopener" style="padding:9px 16px;font-size:.8rem">Ver en Instagram</a>
+    </div>
+  </div>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — editá estos datos
+   ========================================================= */
+const CONFIG = {
+  whatsapp: "5491128317824",            // Número con código de país, sin + ni espacios
+  whatsappLabel: "+54 9 11 2831-7824",  // Como se muestra en la web
+  instagram: "https://www.instagram.com/lcautomoviles1/",
+  googleReviews: "https://www.google.com/search?q=LCAUTOMOVILES+Temperley+opiniones#lrd=0x95a32d3b5aa4c7a5:0xd47a75b21913db7f,1,,,,"
+};
+
+/* Publicaciones de Instagram.
+   Para agregar una: guardá la portada en assets/ig/ y sumá una línea.
+   type: "reel" (video), "carousel" (varias fotos) o "photo". */
+const IG_POSTS = [
+  {code:"DL0iTObOT5Q", img:"assets/ig/1.jpg", type:"carousel"},
+  {code:"DgIQt0MB0Q_", img:"assets/ig/2.jpg", type:"reel"},
+  {code:"Df40Opbhsph", img:"assets/ig/3.jpg", type:"reel"},
+  {code:"De76infDlVP", img:"assets/ig/4.jpg", type:"carousel"},
+  {code:"DfF5BIjFvgF", img:"assets/ig/5.jpg", type:"carousel"},
+  {code:"DfIaRLrFmGG", img:"assets/ig/6.jpg", type:"carousel"},
+  {code:"DgKu0oahVVp", img:"assets/ig/7.jpg", type:"reel"}
+];
+
+const IMG = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`;
+
+/* Stock de ejemplo — reemplazar por las unidades reales */
+const CARS = [
+  {id:"hilux-srx", brand:"Toyota", model:"Hilux SRX 4x4", year:2022, km:45000, gear:"Automática", type:"Pick-up", price:41900, badge:"Destacado", img:IMG("photo-1759213281196-6c5e463b3021")},
+  {id:"amarok", brand:"Volkswagen", model:"Amarok V6 Highline", year:2021, km:60000, gear:"Automática", type:"Pick-up", price:38900, img:IMG("photo-1719145727071-e9103cb1ae52")},
+  {id:"ranger", brand:"Ford", model:"Ranger Raptor", year:2024, km:12000, gear:"Automática", type:"Pick-up", price:72000, badge:"Nuevo ingreso", img:IMG("photo-1700943937372-12c2611b5af8")},
+  {id:"sw4", brand:"Toyota", model:"SW4 SRX 4x4", year:2021, km:60000, gear:"Automática", type:"SUV", price:47900, img:IMG("photo-1664783856972-ac9922d7b2d3")},
+  {id:"corolla", brand:"Toyota", model:"Corolla XEI CVT", year:2022, km:35000, gear:"CVT", type:"Sedán", price:24900, img:IMG("photo-1638618164682-12b986ec2a75")},
+  {id:"208", brand:"Peugeot", model:"208 Allure", year:2023, km:15000, gear:"Manual", type:"Hatchback", price:19500, badge:"Casi 0km", img:IMG("photo-1650370794692-cc384a8a7d42")},
+  {id:"compass", brand:"Jeep", model:"Compass Longitude", year:2021, km:40000, gear:"Automática", type:"SUV", price:26900, img:IMG("photo-1642047826426-a9d091ddca6e")},
+  {id:"tiguan", brand:"Volkswagen", model:"Tiguan Allspace", year:2021, km:52000, gear:"DSG", type:"SUV", price:34500, img:IMG("photo-1760713173223-59ef015ad368")},
+  {id:"hilux-sr", brand:"Toyota", model:"Hilux SR 4x2", year:2021, km:70000, gear:"Manual", type:"Pick-up", price:31500, img:IMG("photo-1631377875413-b1e3e660bfa2")},
+  {id:"renegade", brand:"Jeep", model:"Renegade Sport", year:2020, km:55000, gear:"Manual", type:"SUV", price:17900, badge:"Oportunidad", img:IMG("photo-1635626398909-e33615b0c1d6")},
+  {id:"2008", brand:"Peugeot", model:"2008 Allure", year:2020, km:48000, gear:"Manual", type:"SUV", price:16900, img:IMG("photo-1566421740474-8456c6840c71")},
+  {id:"polo", brand:"Volkswagen", model:"Polo Highline", year:2019, km:62000, gear:"Automática", type:"Hatchback", price:13900, img:IMG("photo-1785682455621-59d5e85009f0")}
+];
+
+/* Números reales (velocímetros): value, max de la escala, sufijo */
+const STATS = [
+  {value:23,  max:30,  label:"Años en el rubro", sup:""},
+  {value:40,  max:60,  label:"Unidades en stock", sup:"+"},
+  {value:4.9, max:5,   label:"Puntaje en Google", sup:"★", dec:1},
+  {value:137, max:160, label:"Opiniones en Google", sup:""}
+];
+
+const SERVICES = ["0km multimarca","Usados seleccionados","Tomamos tu usado","Financiación","Gestoría propia","Seguros","Entrega inmediata"];
+
+/* Reseñas reales de Google (LCAUTOMOVILES · 4.9 ★ · 137 opiniones) */
+const TESTIMONIALS = [
+  {n:"Pamela A.", c:"Hace un mes", t:"Cuando pensé que no era posible, pude cumplir uno de mis mayores sueños, tener mi primer 0 km. Gracias, familia de LC Automóviles. Y especialmente gracias a Ezequiel y Leo por la paciencia con mis miles de preguntas y dudas. ¡Feliz y agradecida con mi Kardian!"},
+  {n:"Adriana S.", c:"Hace 3 meses", t:"Ingresé a la concesionaria solo para hacer una consulta, pero con la posibilidad de financiación a tasa cero más la amabilidad en la atención, compré el auto que necesitaba. Super recomendables!"},
+  {n:"L. L.", c:"Local Guide · Hace 6 meses", t:"Excelentes es poco. Serios, bien predispuestos, te acompañan en todo el proceso e inclusive después de concretar la operación. Vivo en Zona Norte y nunca pensé que iba a terminar comprando la camioneta de mis sueños en Temperley."},
+  {n:"Emilia D.", c:"Hace 8 meses", t:"Quiero agradecer enormemente a la concesionaria por su atención impecable. En una semana me entregaron mi Tracker. Todo el proceso fue rapidísimo y muy profesional. Los recomiendo totalmente. GRACIAS!"},
+  {n:"Ana S.", c:"Hace un año", t:"Los mejores!!! Excelente atención, servicio y cordialidad, cumpliendo en tiempo y forma con la entrega de nuestro 0km. Compramos una vez, volvimos a comprar y volveremos siempre. GRACIAS Totales!!!!"},
+  {n:"Valeria R.", c:"Hace un año", t:"Compramos una Chevrolet Spin, estamos muy conformes. Nos la entregaron en tiempo y forma de acuerdo a lo pactado. Papeles al día, kilómetros reales. Muy recomendable."},
+  {n:"Nadia P.", c:"Hace un año", t:"Compré el auto que quise hace años (208 Feline). La atención excelente, la entrega rapidísima (menos de 3 semanas). Clarísimos en todo el proceso. Recomendado 100% 🤍"},
+  {n:"David I.", c:"Hace un año", t:"Excelente atención desde el minuto 0, rapidez, responsabilidad y por sobre todo seriedad. Compré un 0km y fue entregado en zona Pilar sin costo alguno. Totalmente recomendable."},
+  {n:"Lucas T.", c:"Hace 2 meses", t:"Excelente lugar, excelente atención, muy buena gente. Compré mi primer 0km con ellos y fue una experiencia muy grata!"},
+  {n:"Eduardo L.", c:"Hace 8 meses", t:"Hace 17 años comprando autos en LC Automóviles y siempre un 10. Lo recomiendo a todas las personas. Muy buena atención y los vehículos, me saco el sombrero."},
+  {n:"Gustavo A.", c:"Local Guide · Hace 6 años", t:"Es el 5to. auto que cambiamos, todo excelente, con un gran nivel de compromiso, profesionalismo y confianza."},
+  {n:"Adrian C.", c:"Hace 2 años", t:"Solo hay 5 estrellas... ¡deberían haber más para puntuar más alto! Felicitaciones por haber armado un ambiente de lujo."}
+];
+
+/* ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const usd = n => "USD " + Math.round(n).toLocaleString("es-AR");
+const kmf = n => n.toLocaleString("es-AR") + " km";
+const openWA = msg => window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+const toast = t => { const el=$("#toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2600); };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+$("#year").textContent = new Date().getFullYear();
+$$(".wa-num").forEach(e => e.textContent = CONFIG.whatsappLabel);
+$$(".g-reviews").forEach(a => a.href = CONFIG.googleReviews);
+
+/* WhatsApp genérico */
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-wa]");
+  if (!a) return;
+  e.preventDefault();
+  openWA("¡Hola L.C. Automóviles! 👋 Vi su web y quisiera recibir asesoramiento para comprar un auto.");
+});
+
+/* Header, menú y barra de progreso con autito */
+const header=$("#header"), progress=$("#progress");
+function onScroll(){
+  header.classList.toggle("scrolled", scrollY > 40);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (h>0 ? scrollY/h*100 : 0) + "%";
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+$("#burger").onclick = () => document.body.classList.toggle("menu-open");
+$$("#nav a").forEach(a => a.onclick = () => document.body.classList.remove("menu-open"));
+
+/* Cursor personalizado (solo con mouse) */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce){
+  const c=$("#cursor"), d=$("#cursorDot"); let x=0,y=0,cx=0,cy=0;
+  document.body.classList.add("has-cursor");
+  addEventListener("mousemove", e => { x=e.clientX; y=e.clientY; d.style.transform=`translate(${x-3}px,${y-3}px)`; });
+  (function loop(){ cx+=(x-cx)*.18; cy+=(y-cy)*.18; c.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+  c.style.left=c.style.top="0"; d.style.left=d.style.top="0";
+  document.addEventListener("mouseover", e => c.classList.toggle("hover", !!e.target.closest("a,button,.car,.ig-tile,input,select,label")));
+}
+
+/* Líneas de velocidad */
+const speed=$("#speed");
+for (let i=0;i<9;i++){
+  const l=document.createElement("i");
+  l.style.top=(8+Math.random()*84)+"%"; l.style.width=(80+Math.random()*220)+"px";
+  l.style.animationDuration=(2.2+Math.random()*3.5)+"s"; l.style.animationDelay=(-Math.random()*5)+"s";
+  l.style.opacity=(.25+Math.random()*.6).toFixed(2); speed.appendChild(l);
+}
+
+/* Palabra que rota en el título */
+(function(){
+  const words=["auto,","0km,","SUV,","pick-up,","usado,"]; let i=0; const r=$("#rotator");
+  if (reduce) return;
+  setInterval(()=>{
+    const cur=r.querySelector("span"); i=(i+1)%words.length;
+    const nx=document.createElement("span"); nx.textContent=words[i]; nx.className="in-pre"; nx.style.position="absolute"; nx.style.left="0"; nx.style.top="0";
+    r.appendChild(nx);
+    r.style.width=Math.max(cur.offsetWidth,nx.offsetWidth)+"px";
+    requestAnimationFrame(()=>{ cur.classList.add("out"); nx.classList.remove("in-pre"); });
+    setTimeout(()=>{ cur.remove(); nx.style.position=""; r.style.width=""; },750);
+  },2400);
+})();
+
+/* Cinta de servicios */
+$("#marquee").innerHTML=[...SERVICES,...SERVICES,...SERVICES,...SERVICES].map(s=>`<span>${s}</span>`).join("");
+
+/* ---------- Odómetro (números que giran) ---------- */
+function odoHTML(str){
+  return `<span class="odo">${[...str].map(ch=>/\d/.test(ch)
+    ? `<span class="col" data-d="${ch}">${[...Array(10)].map((_,k)=>`<span>${k}</span>`).join("")}${[...Array(10)].map((_,k)=>`<span>${k}</span>`).join("")}</span>`
+    : `<span class="sep">${ch}</span>`).join("")}</span>`;
+}
+function odoRun(root, delay=0){
+  root.querySelectorAll(".col").forEach((c,i)=>{
+    const d=+c.dataset.d;
+    c.style.transitionDelay=(delay + i*.12)+"s";
+    c.style.transform=`translateY(-${(10+d)}em)`;
+  });
+}
+function odoSet(root, str){ // actualizar un odómetro existente
+  const el=root.querySelector(".odo");
+  if(!el || el.querySelectorAll(".col").length!==[...str].filter(c=>/\d/.test(c)).length || el.textContent.length===0){ root.innerHTML=odoHTML(str); requestAnimationFrame(()=>requestAnimationFrame(()=>odoRun(root))); return; }
+  let k=0; const seps=[...el.children];
+  [...str].forEach((ch,i)=>{ const node=seps[i]; if(!node) return;
+    if(/\d/.test(ch)){ node.style.transitionDelay="0s"; node.style.transform=`translateY(-${10+ +ch}em)`; node.dataset.d=ch; } else node.textContent=ch; });
+}
+
+/* ---------- Stock ---------- */
+const icons = {
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  km:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v10M12 7v10M18 7v5H6"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>'
+};
+let state={type:"Todos", q:"", sort:"dest"};
+let favs=new Set();
+try{ favs=new Set(JSON.parse(localStorage.getItem("lc-favs")||"[]")); }catch(e){}
+
+function render(){
+  let list=CARS.filter(c=>(state.type==="Todos"||c.type===state.type) && `${c.brand} ${c.model} ${c.year}`.toLowerCase().includes(state.q.toLowerCase()));
+  const s=state.sort;
+  if(s==="asc") list.sort((a,b)=>a.price-b.price);
+  if(s==="desc") list.sort((a,b)=>b.price-a.price);
+  if(s==="year") list.sort((a,b)=>b.year-a.year);
+  if(s==="km") list.sort((a,b)=>a.km-b.km);
+  $("#stockCount").textContent=String(list.length).padStart(2,"0");
+  $("#grid").innerHTML=list.length ? list.map((c,i)=>`
+    <article class="car reveal" style="transition-delay:${(i%3)*.1}s">
+      <div class="car-img">
+        ${c.badge?`<span class="badge ${c.badge==="Premium"?"dark":""}">${c.badge}</span>`:""}
+        <button class="fav ${favs.has(c.id)?"on":""}" data-fav="${c.id}" aria-label="Guardar">${icons.heart}</button>
+        <img src="${c.img}" alt="${c.brand} ${c.model}" loading="lazy">
+      </div>
+      <div class="car-body">
+        <span class="car-brand">${c.brand} · ${c.type}</span>
+        <h3 class="car-name">${c.model}</h3>
+        <div class="specs">
+          <span class="spec">${icons.cal}${c.year}</span>
+          <span class="spec">${icons.km}${(c.km/1000).toFixed(0)}k km</span>
+          <span class="spec">${icons.gear}${c.gear}</span>
+        </div>
+        <div class="car-foot">
+          <div class="price"><small>Precio contado</small><b>${usd(c.price)}</b></div>
+          <button class="btn btn-red" data-quote="${c.id}">Cotizar <svg class="i"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </article>`).join("") : `<div class="empty">No encontramos unidades con esos filtros.<br>Escribinos y te conseguimos el auto que buscás.</div>`;
+  observe(); bindTilt();
+}
+
+/* Pastilla roja que se desliza entre filtros */
+function movePill(){
+  const a=$(".chip.active"), p=$("#chipPill");
+  p.style.width=a.offsetWidth+"px"; p.style.height=a.offsetHeight+"px";
+  p.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+}
+$("#chips").onclick=e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  $$(".chip").forEach(c=>c.classList.remove("active")); b.classList.add("active");
+  movePill(); state.type=b.dataset.type; render();
+};
+addEventListener("resize",movePill); addEventListener("load",movePill); movePill();
+$("#search").oninput=e=>{ state.q=e.target.value; render(); };
+$("#sort").onchange=e=>{ state.sort=e.target.value; render(); };
+
+/* Efecto 3D en las tarjetas */
+function bindTilt(){
+  if(!matchMedia("(hover:hover)").matches || reduce) return;
+  $$(".car").forEach(card=>{
+    card.onmousemove=e=>{
+      const r=card.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      card.style.setProperty("--ry",((px-.5)*10)+"deg"); card.style.setProperty("--rx",((.5-py)*8)+"deg");
+      card.style.setProperty("--gx",px*100+"%"); card.style.setProperty("--gy",py*100+"%");
+    };
+    card.onmouseleave=()=>{ card.style.setProperty("--rx","0deg"); card.style.setProperty("--ry","0deg"); };
+  });
+}
+
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-fav]");
+  if(f){
+    const id=f.dataset.fav; favs.has(id)?favs.delete(id):favs.add(id); f.classList.toggle("on");
+    try{localStorage.setItem("lc-favs",JSON.stringify([...favs]))}catch(e){}
+    toast(favs.has(id)?"❤ Guardado en favoritos":"Quitado de favoritos"); return;
+  }
+  const q=e.target.closest("[data-quote]");
+  if(q) openModal(q.dataset.quote);
+});
+
+/* ---------- Modal de cotización ---------- */
+let current=null;
+function openModal(id){
+  current=CARS.find(c=>c.id===id); if(!current) return;
+  $("#m-img").src=current.img.replace("w=900","w=1200");
+  $("#m-img").alt=`${current.brand} ${current.model}`;
+  $("#m-brand").textContent=`${current.brand} · ${current.year} · ${kmf(current.km)}`;
+  $("#m-name").textContent=current.model;
+  $("#m-price").textContent=usd(current.price);
+  $("#modal").classList.add("open"); $("#modal").setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  setTimeout(()=>$("#q-name").focus(),300);
+}
+function closeModal(){ $("#modal").classList.remove("open"); $("#modal").setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+$$("[data-close]").forEach(b=>b.onclick=closeModal);
+$$('input[name="pay"]').forEach(r=>r.onchange=()=>{
+  $("#tradeField").style.display=$('input[name="pay"]:checked').value.startsWith("Permuta")?"block":"none";
+});
+$("#quoteForm").onsubmit=e=>{
+  e.preventDefault();
+  const c=current, pay=$('input[name="pay"]:checked').value;
+  let msg=`¡Hola L.C. Automóviles! 👋\nSoy *${$("#q-name").value.trim()}* y quiero cotizar esta unidad:\n\n`+
+    `🚗 *${c.brand} ${c.model}*\n📅 Año: ${c.year}\n🛣️ Km: ${kmf(c.km)}\n💲 Precio publicado: ${usd(c.price)}\n\n💳 Forma de pago: *${pay}*`;
+  if(pay.startsWith("Permuta") && $("#q-trade").value.trim()) msg+=`\n🔁 Mi auto: ${$("#q-trade").value.trim()}`;
+  if($("#q-msg").value.trim()) msg+=`\n\n📝 ${$("#q-msg").value.trim()}`;
+  openWA(msg); closeModal(); toast("Abriendo WhatsApp…");
+};
+
+/* ---------- Velocímetros ---------- */
+(function(){
+  const R=100, cx=120, cy=120, start=-210, sweep=240;           // arco de 240°
+  const pt=(a,r)=>[cx+r*Math.cos(a*Math.PI/180), cy+r*Math.sin(a*Math.PI/180)];
+  const [x1,y1]=pt(start,R), [x2,y2]=pt(start+sweep,R);
+  const arc=`M${x1} ${y1} A${R} ${R} 0 1 1 ${x2} ${y2}`;
+  const len=2*Math.PI*R*sweep/360;
+  let ticks="";
+  for(let i=0;i<=24;i++){ const a=start+sweep*i/24, big=i%4===0; const [a1,b1]=pt(a,R-16), [a2,b2]=pt(a,R-(big?30:23)); ticks+=`<line class="g-tick ${big?"big":""}" x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}"/>`; }
+  $("#gaugesGrid").innerHTML=STATS.map((s,i)=>{
+    const str=s.dec? s.value.toFixed(s.dec).replace(".",",") : String(s.value);
+    return `<div class="gauge reveal delay-${i%4}" data-i="${i}">
+      <svg viewBox="0 0 240 200"><path class="g-track" d="${arc}"/><path class="g-fill" d="${arc}" style="--len:${len}"/>${ticks}
+        <g class="g-needle"><line x1="120" y1="120" x2="120" y2="38"/></g><circle class="g-hub" cx="120" cy="120" r="9"/></svg>
+      <div class="gauge-num" data-val="${str}">${odoHTML(str)}${s.sup?`<sup>${s.sup}</sup>`:""}</div>
+      <div class="gauge-label">${s.label}</div></div>`;
+  }).join("");
+})();
+function runGauge(g){
+  const s=STATS[+g.dataset.i], pct=Math.min(1,s.value/s.max);
+  const fill=g.querySelector(".g-fill"), len=parseFloat(getComputedStyle(fill).getPropertyValue("--len"));
+  fill.style.strokeDashoffset=len*(1-pct);
+  g.querySelector(".g-needle").style.transform=`rotate(${-120+240*pct}deg)`;
+  odoRun(g.querySelector(".gauge-num"), .3);
+}
+
+/* ---------- Simulador ---------- */
+const RATE_TNA=0.30; // Tasa anual estimativa (editar)
+let months=36, feeShown=0, feeAnim;
+function paintRange(r){ r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%"); }
+function tweenFee(to){
+  cancelAnimationFrame(feeAnim); const from=feeShown, t0=performance.now();
+  (function step(t){ const k=Math.min(1,(t-t0)/500), e=1-Math.pow(1-k,3); feeShown=from+(to-from)*e; $("#o-fee").textContent=usd(feeShown); if(k<1) feeAnim=requestAnimationFrame(step); })(t0);
+}
+function calc(){
+  const price=+$("#price").value, downPct=+$("#down").value;
+  const down=price*downPct/100, fin=price-down, i=RATE_TNA/12;
+  const fee=fin<=0?0:fin*i/(1-Math.pow(1+i,-months));
+  $("#o-price").textContent=usd(price); $("#o-down").textContent=`${downPct}% · ${usd(down)}`; $("#o-fin").textContent=usd(fin);
+  tweenFee(fee); paintRange($("#price")); paintRange($("#down"));
+  return {price,down,downPct,fin,fee};
+}
+["#price","#down"].forEach(s=>$(s).oninput=calc);
+$("#terms").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; $$("#terms button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); months=+b.dataset.m; calc(); };
+$("#sendCalc").onclick=()=>{ const r=calc();
+  openWA(`¡Hola L.C. Automóviles! 👋\nHice una simulación de financiación en la web:\n\n🚗 Valor del auto: ${usd(r.price)}\n💵 Entrega: ${usd(r.down)} (${r.downPct}%)\n🏦 A financiar: ${usd(r.fin)}\n📆 Plazo: ${months} meses\n💳 Cuota estimada: ${usd(r.fee)}\n\n¿Me confirman tasa y requisitos?`); };
+calc();
+
+/* ---------- Permuta ---------- */
+$("#tradeForm").onsubmit=e=>{ e.preventDefault(); const f=new FormData(e.target);
+  openWA(`¡Hola L.C. Automóviles! 👋\nSoy *${f.get("nombre")}* y quiero cotizar mi usado:\n\n🚗 ${f.get("marca")}\n📅 Año: ${f.get("anio")}\n🛣️ Km: ${f.get("km")||"-"}\n✅ Estado: ${f.get("estado")}\n\nPuedo enviarles fotos por acá.`); };
+
+/* ---------- Reseñas (dos filas en sentidos opuestos) ---------- */
+const card=t=>`<div class="t-card"><div class="t-top"><div class="stars">★★★★★</div><svg class="g-ic" viewBox="0 0 48 48"><use href="#gl"/></svg></div><p>“${t.t}”</p>
+  <div class="t-user"><i>${t.n[0]}</i><div><b>${t.n}</b><small>${t.c}</small></div></div></div>`;
+const half=Math.ceil(TESTIMONIALS.length/2), r1=TESTIMONIALS.slice(0,half), r2=TESTIMONIALS.slice(half);
+$("#testi1").innerHTML=[...r1,...r1].map(card).join("");
+$("#testi2").innerHTML=[...r2,...r2].map(card).join("");
+
+/* ---------- Instagram: grilla oscura + visor ---------- */
+const igIcon={reel:"#reel",carousel:"#carousel",photo:"#ig"};
+$("#igFeed").innerHTML=IG_POSTS.map((p,i)=>`<button class="ig-tile" data-ig="${i}" aria-label="Ver publicación ${i+1}">
+  <img src="${p.img}" alt="Publicación de Instagram de L.C. Automóviles" loading="lazy">
+  <svg class="ig-type"><use href="${igIcon[p.type]||"#ig"}"/></svg>
+  <span class="ig-view">${p.type==="reel"?"▶ Ver video":"Ver publicación"}</span></button>`).join("");
+let igIdx=0;
+function showIG(i){
+  igIdx=(i+IG_POSTS.length)%IG_POSTS.length; const p=IG_POSTS[igIdx], url=`https://www.instagram.com/p/${p.code}/`;
+  $("#lbLink").href=url;
+  $("#lbMedia").innerHTML = p.type==="reel"
+    ? `<iframe src="${url}embed/" allow="autoplay; encrypted-media" scrolling="no" title="Video de Instagram"></iframe>`
+    : `<img src="${p.img}" alt="Publicación de Instagram">`;
+  $("#lb").classList.add("open"); $("#lb").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+}
+function closeIG(){ $("#lb").classList.remove("open"); $("#lb").setAttribute("aria-hidden","true"); $("#lbMedia").innerHTML=""; document.body.style.overflow=""; }
+$("#igFeed").onclick=e=>{ const t=e.target.closest("[data-ig]"); if(t) showIG(+t.dataset.ig); };
+$$("[data-lb-close]").forEach(b=>b.onclick=closeIG);
+$("#lbPrev").onclick=()=>showIG(igIdx-1); $("#lbNext").onclick=()=>showIG(igIdx+1);
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ closeModal(); closeIG(); }
+  if($("#lb").classList.contains("open")){ if(e.key==="ArrowRight") showIG(igIdx+1); if(e.key==="ArrowLeft") showIG(igIdx-1); }
+});
+
+/* ---------- Abierto / cerrado ahora ---------- */
+(function(){
+  const n=new Date(), d=n.getDay(), h=n.getHours()+n.getMinutes()/60;
+  const open=(d>=1&&d<=5&&h>=9&&h<19)||(d===6&&h>=9&&h<13);
+  const el=$("#openNow"); el.classList.toggle("on",open);
+  el.querySelector("span").textContent=open?"Abierto ahora":"Cerrado ahora · te respondemos por WhatsApp";
+})();
+
+/* ---------- Aparición al hacer scroll ---------- */
+const io=new IntersectionObserver(entries=>entries.forEach(en=>{
+  if(!en.isIntersecting) return;
+  en.target.classList.add("in");
+  if(en.target.classList.contains("gauge")) runGauge(en.target);
+  io.unobserve(en.target);
+}),{threshold:.15});
+function observe(){ $$(".reveal:not(.in)").forEach(el=>io.observe(el)); }
+
+render();
+</script>
+</body>
+</html>
